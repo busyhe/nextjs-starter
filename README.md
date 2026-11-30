@@ -4,7 +4,7 @@ A modern Next.js full-stack application boilerplate built with Turborepo monorep
 
 ## ✨ Features
 
-- 🚀 **Next.js 15** - Latest version of Next.js framework
+- 🚀 **Next.js 16** - Next.js App Router framework
 - ⚡ **Turbopack** - Ultra-fast development server
 - 🏗️ **Turborepo** - High-performance monorepo build system
 - 🎨 **Tailwind CSS** - Utility-first CSS framework
@@ -15,7 +15,7 @@ A modern Next.js full-stack application boilerplate built with Turborepo monorep
 - 🎯 **ESLint** - Code quality checking
 - 💅 **Prettier** - Code formatting
 - 🪝 **Lefthook** - Git hooks management
-- 📝 **Changeset** - Version management and publishing
+- 📝 **bumpp** - Release version management
 
 ## 🏗️ Project Structure
 
@@ -42,7 +42,7 @@ nextjs-starter/
 
 ### Frontend Framework
 
-- **Next.js 15** - React full-stack framework
+- **Next.js 16** - React full-stack framework
 - **React 19** - User interface library
 - **TypeScript** - Type safety
 
@@ -72,14 +72,14 @@ nextjs-starter/
 
 ### Prerequisites
 
-- Node.js >= 20
-- pnpm >= 10.4.1
+- Node.js 22.18+ on the 22.x line, 24.11+ on the 24.x line, or 26+
+- pnpm 12.23.0
 
 ### Installation
 
 ```bash
 # Install pnpm (if not already installed)
-npm install -g pnpm
+npm install -g pnpm@12.23.0
 
 # Clone the project
 git clone <your-repo-url>
@@ -88,6 +88,8 @@ cd nextjs-starter
 # Install dependencies
 pnpm install
 ```
+
+If your Corepack version cannot start pnpm 12, use `npx pnpm@12.23.0 install` and `npx pnpm@12.23.0 dev`.
 
 ### Development
 
@@ -105,10 +107,20 @@ pnpm lint
 pnpm format
 
 # Type check
-pnpm typecheck
+pnpm check-types
 ```
 
 Visit [http://localhost:3000](http://localhost:3000) to view the application.
+
+### Standalone production server
+
+After `pnpm build`, run these commands from `apps/web` to serve the production bundle with its static assets.
+
+```bash
+cp -R public .next/standalone/apps/web/
+cp -R .next/static .next/standalone/apps/web/.next/
+node .next/standalone/apps/web/server.js
+```
 
 ## 📦 Package Management
 
@@ -184,15 +196,14 @@ The UI package provides global styles and Tailwind configuration that applicatio
 
 ## 📋 Scripts
 
-| Command          | Description              |
-| ---------------- | ------------------------ |
-| `pnpm dev`       | Start development server |
-| `pnpm build`     | Build all packages       |
-| `pnpm lint`      | Run ESLint checks        |
-| `pnpm format`    | Format code              |
-| `pnpm typecheck` | TypeScript type checking |
-| `pnpm changeset` | Create changeset         |
-| `pnpm release`   | Release new version      |
+| Command            | Description              |
+| ------------------ | ------------------------ |
+| `pnpm dev`         | Start development server |
+| `pnpm build`       | Build all packages       |
+| `pnpm lint`        | Run ESLint checks        |
+| `pnpm format`      | Format code              |
+| `pnpm check-types` | TypeScript type checking |
+| `pnpm release`     | Release new version      |
 
 ## 🤝 Contributing
 

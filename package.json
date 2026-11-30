@@ -4,8 +4,7 @@
   "version": "0.5.3",
   "scripts": {
     "build": "turbo build",
-    "changeset": "pnpm exec changeset",
-    "check-types": "turbo check-types",
+    "check-types": "turbo typecheck",
     "clean": "node ./scripts/clean.mjs",
     "commit": "czg",
     "dev": "turbo dev",
@@ -24,16 +23,8 @@
     "turbo": "catalog:",
     "typescript": "catalog:"
   },
-  "packageManager": "pnpm@10.27.0",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
-    "node": ">=20"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@tailwindcss/oxide",
-      "core-js-pure",
-      "lefthook",
-      "sharp"
-    ]
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   }
 }

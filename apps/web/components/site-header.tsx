@@ -4,7 +4,7 @@ import { siteConfig } from '@/config/site'
 import { MainNav } from '@/components/header/main-nav'
 import { ModeSwitcher } from '@/components/header/mode-switcher'
 import { Button } from '@workspace/ui/components/button'
-import { Github } from 'lucide-react'
+import { MarkGithubIcon } from '@primer/octicons-react'
 
 export function SiteHeader() {
   return (
@@ -15,8 +15,8 @@ export function SiteHeader() {
           <div className="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
             <nav className="flex items-center gap-0.5">
               <Button asChild variant="ghost" size="icon" className="h-8 w-8 px-0">
-                <Link href={siteConfig.url} target="_blank" rel="noreferrer">
-                  <Github className="size-4" />
+                <Link href={siteConfig.links.github} target="_blank" rel="noreferrer">
+                  <MarkGithubIcon size={16} />
                   <span className="sr-only">GitHub</span>
                 </Link>
               </Button>

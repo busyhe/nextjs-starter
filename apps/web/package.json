@@ -7,13 +7,14 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@workspace/ui": "workspace:*",
     "@next/third-parties": "catalog:",
+    "@primer/octicons-react": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",
     "next-themes": "catalog:",

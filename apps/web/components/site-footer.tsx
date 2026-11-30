@@ -21,7 +21,7 @@ export function SiteFooter() {
             <span>
               The source code is available on{' '}
               <a
-                href={siteConfig.url}
+                href={siteConfig.links.github}
                 target="_blank"
                 rel="noreferrer"
                 className="font-medium underline underline-offset-4"

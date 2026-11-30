@@ -1,3 +1,4 @@
+import { fixupPluginRules } from "@eslint/compat"
 import pluginNext from "@next/eslint-plugin-next"
 import pluginReact from "eslint-plugin-react"
 import pluginReactHooks from "eslint-plugin-react-hooks"
@@ -12,8 +13,10 @@ import { config as baseConfig } from "./base.js"
  * */
 export const nextJsConfig = [
   ...baseConfig,
+  { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"] },
   {
     ...pluginReact.configs.flat.recommended,
+    plugins: { react: fixupPluginRules(pluginReact) },
     languageOptions: {
       ...pluginReact.configs.flat.recommended.languageOptions,
       globals: {
